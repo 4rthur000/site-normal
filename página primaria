@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Pães</title>
+  <link rel="icon" href="Images/s-icon-32x32.png" type="image/png">
+  <style>
+    /* Paleta de cores: tons de bege, marrom, branco */
+       :root {
+      --fundo: #fff8f0;
+      --primaria: #d4a373;
+      --secundaria: #7f5539;
+      --claro: #fefae0;
+      --escuro: #432818;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+   
+    body {
+  background: url('') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--escuro);
+  line-height: 1.6;
+}
+  /* Corpo da Barra Lateral */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #d4a373;
+    }
+
+    header {
+      background-color: var(--primaria);
+      color: #d4a373;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+    }
+
+    nav {
+      background-color: var(--secundaria);
+      padding: 10px 0;
+      text-align: center;
+    }
+
+    nav a {
+      color: #d4a373;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    /* Barra Lateral */
+
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 22px;
+      cursor: pointer;
+    }
+
+    .menu-btn div {
+      height: 4px;
+      background: #333;
+      border-radius: 2px;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 250px;
+      height: 100%;
+      background-color: #d4a373;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+      padding: 60px 20px;
+      transition: left 0.3s ease;
+      z-index: 1000;
+    }
+
+    .sidebar.open {
+      left: 0;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+      color: #7f5539;
+    }
+
+    .sidebar .menu-item {
+      margin-bottom: 15px;
+      padding: 10px 15px;
+      background: #432818;
+      border-radius: 5px;
+      color: #fefae0;
+      transition: background 0.3s;
+    }
+
+    .sidebar .menu-item:hover {
+      background: #ffcc80;
+      cursor: pointer;
+    }
+
+    .sidebar .menu-item a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1608198093002-ad4e005484c8') no-repeat center center/cover;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 1px 1px 3px black;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .sobre {
+      text-align: center;
+    }
+
+    .sobre h2 {
+      color: var(--secundaria);
+      margin-bottom: 20px;
+    }
+
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .produto {
+      background-color: var(--claro);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .produto img {
+      width: 100%;
+      border-radius: 10px;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .produto h3 {
+      margin: 15px 0 10px;
+      color: var(--secundaria);
+    }
+
+    .contato-form {
+      background-color: var(--claro);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .contato-form label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    .contato-form input, .contato-form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .contato-form button {
+      background-color: var(--primaria);
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    .contato-form button:hover {
+      background-color: var(--secundaria);
+    }
+
+    footer {
+      background-color: var(--secundaria);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 {
+        font-size: 2rem;
+        padding: 10px;
+      }
+    }
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fffefa;
+  color: #333;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+h1 {
+  color: #d2691e;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-top: 30px;
+  margin-bottom: 10px;
+  color: #c25110;
+}
+
+#status {
+  font-style: italic;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+#map {
+  height: 500px;
+  width: 100%;
+  border: 2px solid #e2e2e2;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+ul#lista-lojas {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul#lista-lojas li {
+  background-color: #fff3e0;
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  border-left: 5px solid #432818;
+  transition: background-color 0.3s;
+}
+
+ul#lista-lojas li:hover {
+  background-color: #ffe0b2;
+  cursor: pointer;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  #map {
+    height: 400px;
+  }
+}
+  </style>
+</head>
+<body>
+  <header>
+     <section id="Produtos">
+    <h2 style="text-align: center; color: var(--secundaria); margin-bottom: 30px;"></h2>
+    <div class="">
+      <div class="produto">
+        <img src="Images/Logo.jpg" alt="Pao_chef">
+
+    </section>
+    <p>O sabor que conquista desde o primeiro pedaço</p>
+  </header>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  </style>
+</head>
+<body>
+  <div class="menu-btn" onclick="toggleMenu()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <div class="sidebar" id="sidebar">
+    <h2>Menu</h2>
+    <div class="menu-item"><a href="SitePrincipal.html">Página Principal</a></div>
+    <div class="menu-item"><a href="cardapio1.html">Star Pães</a></div>
+    <div class="menu-item"><a href="cardapio2.html">Star Massas</a></div>
+    <div class="menu-item"><a href="contato.html">Contato</a></div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    document.querySelectorAll('.menu-item a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
+
+  <section id="sobre" class="sobre">
+    <h2>Sobre a Star Pães</h2>
+    <p>
+      Fundada em 2020, a Star Pães traz para você o melhor da panificação artesanal.
+      Utilizamos ingredientes selecionados e receitas tradicionais para garantir
+      pães, doces e salgados com sabor incomparável.
+    </p>
+  </section>
+
+  <section id="produtos">
+    <h2 style="text-align: center; color: var(--secundaria); margin-bottom: 30px;">Nossos Produtos</h2>
+    <div class="produtos">
+      <div class="produto">
+        <img src="Images/pão frances.jpg" alt="Pao_chef">
+        <h3>Pão Francês</h3>
+        <p>Crocante por fora, macio por dentro. O clássico que você ama!</p>
+      </div>
+      <div class="produto">
+        <img src="Images/yt-059_pao-de-coco_receita.jpg" alt="pao_de_coco">
+        <h3>Pão de coco</h3>
+        <p>Macio e levemente adocicado, com cobertura de coco ralado dourado. Uma opção deliciosa para acompanhar o café da tarde.</p>
+      </div>
+      <div class="produto">
+        <img src="Images/coxinha-570x500-1-e1601518993608.png" alt="Salgados">
+        <h3>Salgados</h3>
+        <p>Perfeito para seu café da manhã ou lanche da tarde.</p>
+      </div>
+      <div class="produto">
+        <img src="Images/pizza-de-calabresa_1723632793345.jpg" alt="Pizza">
+        <h3>Pizza</h3>
+        <p>Folhado, amanteigado e irresistível.</p>
+      </div>
+      <div class="produto">
+        <img src="Images/bolo.jpg" alt="Doces">
+        <h3>Doces</h3>
+        <p>Uma variedade de doces feitos com carinho e ingredientes frescos.</p>
+      </div>
+      <div class="produto">
+        <img src="Images/panettones-teste.webp" alt="Panettones">
+        <h3>Panettones</h3>
+        <p>Tradicional massa natalina, leve e aerada, recheada com frutas cristalizadas e uvas-passas. Um clássico que conquista o ano inteiro.</p>
+      </div>
+    </div>
+  </section>
+
+  </section>
+<section id="instagram" style="text-align: center; padding: 50px 20px;">
+  <h2 style="color: var(--secundaria); margin-bottom: 15px;">Nos siga no Instagram</h2>
+  <p>Fique por dentro das novidades, promoções e bastidores da nossa padaria!</p>
+  <div style="margin-top: 20px;">
+    <img src="Images/Qrcode.jpg" alt="QR Code do Instagram" style="width: 200px; height: 200px;">
+  </div>
+</section>
+ <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #map {
+      height: 600px;
+      width: 100%;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <section id="sobre" class="sobre">
+  <h1>Lojas Star Pães Próximas</h1>
+  <p id="status">Carregando localização...</p>
+  <div id="map"></div>
+  <h2>Lojas mais próximas:</h2>
+  <ul id="lista-lojas"></ul>
+  </section>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Coordenadas aproximadas das lojas (latitude, longitude, nome)
+    const lojas = [
+      { nome: "Matriz - Joaquim Távora", lat: -3.740759,lon:-38.5161599 },
+      { nome: "Serrinha", lat: -3.768980, lon: -38.575771 },
+      { nome: "Oliveira Paiva", lat: -3.799305, lon: -38.488129 },
+      { nome: "Genibaú", lat: -3.730142, lon: -38.613281 },
+      { nome: "José Walter", lat: -3.777685, lon: -38.523812 },
+      { nome: "Centro - Pinto Madeira", lat: -3.729392, lon: -38.528468 },
+      { nome: "Vila Velha", lat: -3.703510, lon: -38.600140 },
+      { nome: "Maracanaú", lat: -3.868515, lon: -38.626370 },
+      { nome: "Cidade dos Funcionários", lat: -3.783360, lon: -38.488229 },
+      { nome: "Meireles", lat: -3.733642, lon: -38.498543 },
+      { nome: "Idelfonso Albano", lat: -3.735021, lon: -38.515320 },
+      { nome: "Silas Munguba", lat: -3.778911, lon: -38.574091 },
+      { nome: "Oliveira Paiva", lat: -3.792290, lon: -38.489973 },
+      { nome: "Fernandes Távora", lat: -3.747899, lon: -38.600183 },
+      { nome: "Pedro Sampaio", lat: -3.719340, lon: -38.586130 },
+      { nome: "Valdemar De Lima", lat: -3.878960, lon: -38.629410 },
+      { nome: "Júlio Lima", lat: -3.790710, lon: -38.490030 },
+      { nome: "Virgílio Távora", lat: -3.736220, lon: -38.500730 },
+      { nome: "Castelo Branco", lat: -3.705950, lon: -38.604920 },
+      { nome: "J da Penha", lat: -3.725850, lon: -38.528180 },
+      { nome: "Frei Cirilo", lat: -3.831210, lon: -38.500560 },
+      { nome: "Joaquim Felício", lat: -3.827730, lon: -38.490030 },
+      { nome: "Waldir Diogo", lat: -3.776200, lon: -38.528130 },
+      { nome: "Gov. João Carlos", lat: -3.775050, lon: -38.571810 },
+      { nome: "José Leon", lat: -3.791060, lon: -38.487520 },
+      { nome: "Cel. Matos Dourado", lat: -3.739030, lon: -38.574040 },
+      { nome: "Antonio Sales", lat: -3.745530, lon: -38.500210 },
+      { nome: "Osório de Paiva 2951", lat: -3.766510, lon: -38.602440 },
+      { nome: "Santana Júnior", lat: -3.732920, lon: -38.482580 },
+      { nome: "Padre Antonio Tomás", lat: -3.736620, lon: -38.492940 }
+    ];
+
+    // Função Haversine para calcular distância entre dois pontos (em km)
+    function calcularDistancia(lat1, lon1, lat2, lon2) {
+  const R = 6371.0088; // raio médio da Terra em km (mais preciso)
+  
+  const toRad = (valor) => valor * Math.PI / 180;
+
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+
+  const a = Math.sin(dLat / 2) ** 2 +
+            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+            Math.sin(dLon / 2) ** 2;
+
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+  return R * c; // distância em km
+}
+
+    // Função principal
+    function iniciarMapa(lat, lon) {
+      document.getElementById("status").innerText = "Localização encontrada!";
+
+      const mapa = L.map('map').setView([lat, lon], 13);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(mapa);
+
+      // Marcador da localização atual
+      L.marker([lat, lon]).addTo(mapa)
+        .bindPopup('Você está aqui!')
+        .openPopup();
+
+      // Adiciona marcadores das lojas
+      lojas.forEach(loja => {
+        const distancia = calcularDistancia(lat, lon, loja.lat, loja.lon);
+        loja.distancia = distancia;
+
+        L.marker([loja.lat, loja.lon]).addTo(mapa)
+          .bindPopup(`${loja.nome}<br>${distancia.toFixed(2)} km`);
+      });
+
+      // Ordena e mostra as mais próximas
+      lojas.sort((a, b) => a.distancia - b.distancia);
+      const ul = document.getElementById("lista-lojas");
+      lojas.slice(0, 5).forEach(loja => {
+        const li = document.createElement("li");
+        li.textContent = `${loja.nome} - ${loja.distancia.toFixed(2)} km`;
+        ul.appendChild(li);
+      });
+    }
+
+    // Verifica se o navegador suporta geolocalização
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          iniciarMapa(pos.coords.latitude, pos.coords.longitude);
+        },
+        err => {
+          document.getElementById("status").innerText = "Erro ao obter localização.";
+        }
+      );
+    } else {
+      document.getElementById("status").innerText = "Geolocalização não suportada.";
+    }
+  </script>
+
+  <footer>
+    <p>&copy; 2020 Star Pães. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>
